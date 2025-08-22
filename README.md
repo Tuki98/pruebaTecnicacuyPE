@@ -1,8 +1,5 @@
-# Prueba Técnica CuyPE
-
-¡Hola! 👋 Este es un proyecto de API REST desarrollado con Python y FastAPI que implementa un sistema de gestión de usuarios con autenticación JWT y mensajería asíncrona con RabbitMQ.
-
-## 🛠️ Tecnologías utilizadas
+# Prueba Tecnica
+## Tecnologías utilizadas
 - **FastAPI** - Framework web moderno para construir APIs con Python
 - **SQLAlchemy** - ORM asíncrono para interactuar con bases de datos
 - **PostgreSQL** - Sistema de base de datos relacional
@@ -12,7 +9,7 @@
 - **pytest** - Para hacer pruebas automáticas
 - **Alembic** - Para migraciones de base de datos
 
-## 📁 Estructura del proyecto
+## Estructura del proyecto
 ```
 app/
   main.py                 # Punto de entrada de la aplicación
@@ -44,7 +41,7 @@ docker-compose.override.yml # Configuraciones de desarrollo
 .env.example            # Plantilla de variables de entorno
 ```
 
-## 🚀 Cómo empezar
+## Cómo empezar
 
 ### Requisitos previos
 - Docker y Docker Compose instalados
@@ -75,7 +72,7 @@ docker-compose.override.yml # Configuraciones de desarrollo
    docker compose ps
    ```
 
-## 📚 Documentación de la API
+## Documentación de la API
 
 ### Endpoints de Salud
 - `GET /health` - Verifica el estado de los servicios dependientes
@@ -85,7 +82,7 @@ docker-compose.override.yml # Configuraciones de desarrollo
 - `GET /users/{user_id}` - Obtener información de un usuario
 - `POST /token` - Obtener token JWT (login)
 
-## 🔍 Monitoreo
+## Monitoreo
 
 ### RabbitMQ Management
 Accede a la interfaz web de RabbitMQ en `http://localhost:15672` con las credenciales:
@@ -98,7 +95,7 @@ Las métricas de RabbitMQ están disponibles en formato Prometheus en:
 http://localhost:15692/metrics
 ```
 
-## 🛠️ Desarrollo
+## Desarrollo
 
 ### Variables de entorno
 Crea un archivo `.env` basado en `.env.example` con las siguientes variables:
@@ -145,7 +142,7 @@ docker compose down
 docker compose down -v
 ```
 
-## 🧪 Pruebas
+## Pruebas
 
 ### Ejecutar pruebas unitarias
 ```bash
@@ -157,7 +154,7 @@ docker compose run --rm api pytest tests/unit -v
 docker compose run --rm api pytest tests/integration -v
 ```
 
-## 🚨 Solución de problemas
+## Solución de problemas
 
 ### RabbitMQ no inicia
 - Verifica que el puerto 5672 no esté en uso
@@ -200,7 +197,7 @@ docker compose run --rm api pytest tests/integration -v
    uvicorn app.main:app --reload
    ```
 
-## 📚 Uso de la API
+## Uso de la API
 
 ### Crear un usuario
 ```bash
@@ -229,7 +226,7 @@ Respuesta:
 }
 ```
 
-## 🧪 Pruebas
+## Pruebas
 
 ### Ejecutar pruebas unitarias
 ```bash
@@ -241,7 +238,7 @@ pytest -q --cov=app/contexts/users/domain
 pytest -q -m integration
 ```
 
-## 🤔 ¿Cómo funciona por dentro?
+## ¿Cómo funciona por dentro?
 
 El proyecto sigue una arquitectura hexagonal y separa las responsabilidades en diferentes capas:
 
@@ -249,19 +246,9 @@ El proyecto sigue una arquitectura hexagonal y separa las responsabilidades en d
 2. **Aplicación**: Orquesta los flujos de la aplicación
 3. **Infraestructura**: Se encarga de la comunicación con bases de datos y servicios externos
 
-## 📝 Notas para desarrolladores
+## Notas para desarrolladores
 
 - La autenticación usa JWT (JSON Web Tokens)
 - Las contraseñas se almacenan con hash bcrypt
 - Los eventos se publican a través de RabbitMQ para procesamiento asíncrono
 
-## 🚀 Próximos pasos
-
-- [ ] Agregar migraciones con Alembic
-- [ ] Implementar refresh tokens
-- [ ] Mejorar la documentación de la API
-- [ ] Agregar más pruebas
-
-## 📄 Licencia
-
-Este proyecto está bajo la Licencia MIT.
